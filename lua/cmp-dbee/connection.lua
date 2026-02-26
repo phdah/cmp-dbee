@@ -92,6 +92,7 @@ function Connection:set_id()
       return
     end
     self.id = conn_id.id
+    self.conn_id = conn_id
     vim.notify_once("[cmp-dbee] Connection ID: " .. self.id)
   end
 
@@ -106,9 +107,9 @@ function Connection:set_structure()
       return
     end
 
-    local ok, structure = pcall(api.connection_get_structure, self.id)
+    local ok, structure = pcall(api.connection_get_structure, self.conn_id)
     if not ok then
-      vim.notify_once("[cmp-dbee] No structure found for " .. self.id)
+      vim.notify_once("[cmp-dbee] No structure found for " .. self.conn_id.name)
       return
     end
 
