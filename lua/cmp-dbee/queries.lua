@@ -34,7 +34,13 @@ function Queries:get_root()
   end
 
   local parser = vim.treesitter.get_parser(bufnr, self.filetype, {})
+  if not parser then
+    return
+  end
   local tree = parser:parse()[1]
+  if not tree then
+    return
+  end
   return tree:root()
 end
 
